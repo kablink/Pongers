@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://b6nvvw5ws4352"]
+
+[ext_resource type="Texture2D" uid="uid://bd58hbooc43u3" path="res://assets/backgrounds/2Cozy Plain Background.png" id="1_mi8ge"]
+[ext_resource type="Script" uid="uid://7glo8vwgvx8r" path="res://scripts/game_over_cozy.gd" id="2_ih2sa"]
+[ext_resource type="FontFile" uid="uid://bnqrpxjhpw3ef" path="res://assets/fonts/CuteLove.ttf" id="2_mi8ge"]
+[ext_resource type="Texture2D" uid="uid://q4x8vx4x3vmn" path="res://assets/items/menu_button.png" id="4_ih2sa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_067fa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jrkf8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y5mpd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wx550"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rlmn0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_18l1e"]
+
+[node name="GameOverCozy" type="Sprite2D" unique_id=696867296]
+texture = ExtResource("1_mi8ge")
+centered = false
+script = ExtResource("2_ih2sa")
+
+[node name="GameOverLabel" type="Label" parent="." unique_id=824933443]
+offset_left = 192.0
+offset_top = 136.0
+offset_right = 970.0
+offset_bottom = 313.0
+theme_override_colors/font_color = Color(0.9999996, 0.45208502, 0.9304026, 1)
+theme_override_fonts/font = ExtResource("2_mi8ge")
+theme_override_font_sizes/font_size = 150
+text = "Game Over!"
+
+[node name="Buttons" type="Control" parent="." unique_id=541371551]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Buttons" unique_id=1739995930]
+position = Vector2(423.99997, 184)
+scale = Vector2(0.22570537, 0.28840125)
+texture = ExtResource("4_ih2sa")
+centered = false
+
+[node name="Restart" type="Button" parent="Buttons" unique_id=1691820198]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 328.0
+offset_right = 687.0
+offset_bottom = 419.0
+theme_override_colors/font_color = Color(0.99999994, 0.9573682, 0.89051497, 1)
+theme_override_colors/font_hover_color = Color(0.7176471, 0.30588236, 0.09019608, 1)
+theme_override_fonts/font = ExtResource("2_mi8ge")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxEmpty_067fa")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jrkf8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_y5mpd")
+text = "Restart"
+
+[node name="Sprite2D2" type="Sprite2D" parent="Buttons" unique_id=1524590754]
+position = Vector2(384, 304)
+scale = Vector2(0.29467085, 0.3)
+texture = ExtResource("4_ih2sa")
+centered = false
+
+[node name="Main Menu" type="Button" parent="Buttons" unique_id=1877906521]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 456.0
+offset_right = 738.0
+offset_bottom = 552.0
+theme_override_colors/font_color = Color(0.99999994, 0.9573682, 0.89051497, 1)
+theme_override_colors/font_hover_color = Color(0.7176471, 0.30588236, 0.09019608, 1)
+theme_override_fonts/font = ExtResource("2_mi8ge")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxEmpty_wx550")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rlmn0")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_18l1e")
+text = "Main Menu"
+
+[connection signal="pressed" from="Buttons/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Buttons/Main Menu" to="." method="_on_main_menu_pressed"]

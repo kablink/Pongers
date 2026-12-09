@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://cuis0ji3yrt4d"]
+
+[ext_resource type="Texture2D" uid="uid://cu3hdpjf4v1ik" path="res://assets/backgrounds/Menu Background.png" id="1_udil0"]
+[ext_resource type="Script" uid="uid://npopov05dmh8" path="res://scripts/welcome_screen.gd" id="2_gbctg"]
+[ext_resource type="Texture2D" uid="uid://cieyyr3tli61a" path="res://assets/title.png" id="3_f7y13"]
+[ext_resource type="FontFile" uid="uid://c5lt4852t0ctb" path="res://assets/fonts/Gameplay.ttf" id="4_0pr2k"]
+[ext_resource type="Texture2D" uid="uid://q4x8vx4x3vmn" path="res://assets/items/menu_button.png" id="5_8jkbe"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_me85v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f7y13"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_udil0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_067fa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jrkf8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y5mpd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0pr2k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8jkbe"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nelrv"]
+
+[node name="Welcome_Screen" type="Sprite2D" unique_id=1604779669]
+texture = ExtResource("1_udil0")
+centered = false
+script = ExtResource("2_gbctg")
+
+[node name="LOGO" type="Sprite2D" parent="." unique_id=940034060]
+position = Vector2(168, -112)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_f7y13")
+centered = false
+
+[node name="Pongers" type="Label" parent="." unique_id=1443801524]
+visible = false
+offset_left = 264.0
+offset_top = 176.0
+offset_right = 894.0
+offset_bottom = 465.0
+theme_override_fonts/font = ExtResource("4_0pr2k")
+theme_override_font_sizes/font_size = 120
+text = "PONGERS
+"
+
+[node name="Button_Manager" type="Control" parent="." unique_id=442491644]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Button_Manager" unique_id=1412154100]
+position = Vector2(580, 359.6)
+scale = Vector2(0.15673982, 0.2)
+texture = ExtResource("5_8jkbe")
+
+[node name="Play" type="Button" parent="Button_Manager" unique_id=1860032538]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 263.6
+offset_right = 826.0
+offset_bottom = 463.59988
+theme_override_colors/font_color = Color(1, 0.92156863, 0.79607844, 1)
+theme_override_colors/font_hover_color = Color(0.7176471, 0.30588236, 0.09019608, 1)
+theme_override_fonts/font = ExtResource("4_0pr2k")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_me85v")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_f7y13")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_udil0")
+text = "Play"
+
+[node name="Sprite2D2" type="Sprite2D" parent="Button_Manager" unique_id=1220926017]
+position = Vector2(447.99997, 320)
+scale = Vector2(0.20689656, 0.2)
+texture = ExtResource("5_8jkbe")
+centered = false
+
+[node name="Tutorial" type="Button" parent="Button_Manager" unique_id=24039068]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 424.0
+offset_right = 712.0
+offset_bottom = 480.0
+theme_override_colors/font_color = Color(1, 0.92156863, 0.8039216, 1)
+theme_override_colors/font_hover_color = Color(0.7176471, 0.30588236, 0.09019608, 1)
+theme_override_fonts/font = ExtResource("4_0pr2k")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_067fa")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jrkf8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_y5mpd")
+text = "Tutorial"
+
+[node name="Sprite2D3" type="Sprite2D" parent="Button_Manager" unique_id=1172743080]
+position = Vector2(480, 416)
+scale = Vector2(0.1504702, 0.2)
+texture = ExtResource("5_8jkbe")
+centered = false
+
+[node name="Quit" type="Button" parent="Button_Manager" unique_id=1377056006]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 520.0
+offset_right = 641.0
+offset_bottom = 576.0
+theme_override_colors/font_color = Color(1, 0.9098039, 0.7647059, 1)
+theme_override_colors/font_hover_color = Color(0.7294118, 0.32941177, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("4_0pr2k")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0pr2k")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8jkbe")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_nelrv")
+text = "Quit"
+
+[connection signal="pressed" from="Button_Manager/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Button_Manager/Tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="pressed" from="Button_Manager/Quit" to="." method="_on_quit_pressed"]
