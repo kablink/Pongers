@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bgu55eqc6xcj"]
+
+[ext_resource type="Texture2D" uid="uid://cu3hdpjf4v1ik" path="res://assets/backgrounds/Menu Background.png" id="1_6t5s3"]
+[ext_resource type="FontFile" uid="uid://c5lt4852t0ctb" path="res://assets/fonts/Gameplay.ttf" id="2_2xfp7"]
+[ext_resource type="Script" uid="uid://01w7tj5q2o47" path="res://scripts/tutorial screen/tutorial_screen.gd" id="2_6iv2e"]
+[ext_resource type="Texture2D" uid="uid://btb5cyjkecjxf" path="res://Screenshot 2026-12-06 at 1.37.30 AM.png" id="4_6iv2e"]
+[ext_resource type="Texture2D" uid="uid://q4x8vx4x3vmn" path="res://assets/items/menu_button.png" id="4_owd46"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_067fa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jrkf8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y5mpd"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6t5s3"]
+load_path = "res://.godot/imported/Screenshot 2026-12-06 at 1.37.50 AM.png-ba3cd5d98c92752132652f08c1b3e7bf.ctex"
+
+[node name="Tutorial_Screen" type="Sprite2D" unique_id=890519913]
+texture = ExtResource("1_6t5s3")
+centered = false
+script = ExtResource("2_6iv2e")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=371321531]
+
+[node name="Player1Instr" type="Label" parent="CanvasLayer" unique_id=2089873417]
+offset_left = 176.0
+offset_top = 288.0
+offset_right = 416.0
+offset_bottom = 344.0
+theme_override_colors/font_color = Color(0.99999994, 0.9573682, 0.89051497, 1)
+theme_override_fonts/font = ExtResource("2_2xfp7")
+theme_override_font_sizes/font_size = 35
+text = "Player 1"
+horizontal_alignment = 1
+
+[node name="Instrcutions" type="Label" parent="CanvasLayer" unique_id=665849142]
+offset_left = 600.0
+offset_top = 168.0
+offset_right = 1080.0
+offset_bottom = 568.0
+theme_override_colors/font_color = Color(0.99999994, 0.9573682, 0.89051497, 1)
+theme_override_fonts/font = ExtResource("2_2xfp7")
+theme_override_font_sizes/font_size = 25
+text = "Select between CPU or 
+Multiplayer.
+
+User is player 1 for Cpu.
+
+Use up and down controls for 
+corresponding player to move 
+paddle.
+
+First to Five points wins!
+
+Good Luck!
+"
+
+[node name="Player2Instr" type="Label" parent="CanvasLayer" unique_id=509365036]
+offset_left = 144.0
+offset_top = 520.0
+offset_right = 464.0
+offset_bottom = 587.0
+theme_override_colors/font_color = Color(0.99999994, 0.9573682, 0.89051497, 1)
+theme_override_fonts/font = ExtResource("2_2xfp7")
+theme_override_font_sizes/font_size = 35
+text = "Player 2"
+horizontal_alignment = 1
+
+[node name="WelcomeLabel" type="Label" parent="CanvasLayer" unique_id=1358375462]
+offset_left = 104.0
+offset_top = 72.0
+offset_right = 1068.0
+offset_bottom = 161.0
+theme_override_colors/font_color = Color(0.7176471, 0.30588236, 0.09019608, 1)
+theme_override_fonts/font = ExtResource("2_2xfp7")
+theme_override_font_sizes/font_size = 40
+text = "How to play"
+horizontal_alignment = 1
+
+[node name="BACKBUTTONBG" type="Sprite2D" parent="CanvasLayer" unique_id=131285808]
+position = Vector2(32, -56)
+scale = Vector2(0.13793103, 0.2)
+texture = ExtResource("4_owd46")
+centered = false
+
+[node name="Back" type="Button" parent="CanvasLayer" unique_id=1418186556]
+offset_left = 72.0
+offset_top = 56.0
+offset_right = 168.0
+offset_bottom = 95.0
+theme_override_colors/font_color = Color(1, 0.90588236, 0.75686276, 1)
+theme_override_colors/font_hover_color = Color(0.7176471, 0.30588236, 0.09019608, 1)
+theme_override_fonts/font = ExtResource("2_2xfp7")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxEmpty_067fa")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jrkf8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_y5mpd")
+text = "Back"
+
+[node name="WASD" type="Sprite2D" parent="CanvasLayer" unique_id=199928485]
+position = Vector2(296, 440)
+texture = SubResource("CompressedTexture2D_6t5s3")
+
+[node name="ARROWKEYS" type="Sprite2D" parent="CanvasLayer" unique_id=653771513]
+texture_filter = 1
+position = Vector2(296, 208)
+texture = ExtResource("4_6iv2e")
+
+[connection signal="pressed" from="CanvasLayer/Back" to="." method="_on_back_pressed"]

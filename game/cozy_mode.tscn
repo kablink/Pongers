@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://bcqme6sv5dk23"]
+
+[ext_resource type="Texture2D" uid="uid://bd58hbooc43u3" path="res://assets/backgrounds/2Cozy Plain Background.png" id="1_kl4vi"]
+[ext_resource type="Script" uid="uid://b7s665u3ukvya" path="res://scripts/cozy mode/cozy_mode.gd" id="2_hr24n"]
+[ext_resource type="Script" uid="uid://bfdmngblqdh8v" path="res://scripts/cozy mode/cozy_player_1.gd" id="3_hr24n"]
+[ext_resource type="Script" uid="uid://fu1a54vf4pv3" path="res://scripts/cozy mode/cozy_player_2.gd" id="4_6otr8"]
+[ext_resource type="Texture2D" uid="uid://c6pe0bfv8vcdc" path="res://assets/items/cute_slider.png" id="4_aeymm"]
+[ext_resource type="Script" uid="uid://dohfecysw5js8" path="res://scripts/cozy mode/cozy_ball.gd" id="5_kl4vi"]
+[ext_resource type="Texture2D" uid="uid://y2141cm18pvn" path="res://assets/items/cute_slider_left.png" id="6_etwff"]
+[ext_resource type="FontFile" uid="uid://bnqrpxjhpw3ef" path="res://assets/fonts/CuteLove.ttf" id="6_kl4vi"]
+[ext_resource type="Texture2D" uid="uid://cdc81vuof56rr" path="res://assets/items/cute_ball.png" id="8_3m7nh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hr24n"]
+size = Vector2(20, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6otr8"]
+size = Vector2(15, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kl4vi"]
+size = Vector2(1152, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aeymm"]
+size = Vector2(1152, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_etwff"]
+size = Vector2(64, 648)
+
+[node name="CozyMode" type="Sprite2D" unique_id=397778684]
+texture_filter = 1
+texture = ExtResource("1_kl4vi")
+centered = false
+script = ExtResource("2_hr24n")
+
+[node name="CozyPlayer1" type="StaticBody2D" parent="." unique_id=1286262416]
+position = Vector2(50, 324)
+script = ExtResource("3_hr24n")
+
+[node name="ColorRect" type="ColorRect" parent="CozyPlayer1" unique_id=1218290402]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -60.0
+offset_right = 20.0
+offset_bottom = 60.0
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CozyPlayer1" unique_id=1534673081]
+position = Vector2(10, 0)
+shape = SubResource("RectangleShape2D_hr24n")
+
+[node name="Sprite2D" type="Sprite2D" parent="CozyPlayer1" unique_id=1551709368]
+position = Vector2(12, 0)
+scale = Vector2(0.114, 0.114)
+texture = ExtResource("4_aeymm")
+
+[node name="CozyPlayer2" type="StaticBody2D" parent="." unique_id=2121491239]
+position = Vector2(1082, 324)
+script = ExtResource("4_6otr8")
+
+[node name="ColorRect" type="ColorRect" parent="CozyPlayer2" unique_id=933770721]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -60.0
+offset_right = 20.0
+offset_bottom = 60.0
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CozyPlayer2" unique_id=1345462509]
+position = Vector2(10, 0)
+shape = SubResource("RectangleShape2D_hr24n")
+
+[node name="Sprite2D" type="Sprite2D" parent="CozyPlayer2" unique_id=849647669]
+position = Vector2(12, 0)
+scale = Vector2(0.114, 0.114)
+texture = ExtResource("6_etwff")
+
+[node name="CozyBall" type="CharacterBody2D" parent="." unique_id=1053410411]
+position = Vector2(576, 324)
+collision_mask = 3
+script = ExtResource("5_kl4vi")
+
+[node name="ColorRect" type="ColorRect" parent="CozyBall" unique_id=970378471]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -7.5
+offset_top = -7.5
+offset_right = 7.5
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CozyBall" unique_id=1776699894]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_6otr8")
+
+[node name="Sprite2D" type="Sprite2D" parent="CozyBall" unique_id=1668431542]
+position = Vector2(2, 3)
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("8_3m7nh")
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=652085929]
+collision_layer = 2
+
+[node name="Top" type="CollisionShape2D" parent="Borders" unique_id=523390893]
+position = Vector2(576, -32)
+shape = SubResource("RectangleShape2D_kl4vi")
+
+[node name="Bottom" type="CollisionShape2D" parent="Borders" unique_id=1604560238]
+position = Vector2(576, 676)
+shape = SubResource("RectangleShape2D_aeymm")
+
+[node name="ScoreLeft" type="Area2D" parent="." unique_id=1261249563]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreLeft" unique_id=1532567312]
+position = Vector2(-32, 324)
+shape = SubResource("RectangleShape2D_etwff")
+
+[node name="ScoreRight" type="Area2D" parent="." unique_id=821757208]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreRight" unique_id=1608491626]
+position = Vector2(1184, 324)
+shape = SubResource("RectangleShape2D_etwff")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1227333258]
+
+[node name="Player1Score" type="Label" parent="HUD" unique_id=1881608993]
+offset_left = 480.0
+offset_top = 30.0
+offset_right = 520.0
+offset_bottom = 83.0
+theme_override_fonts/font = ExtResource("6_kl4vi")
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Player2Score" type="Label" parent="HUD" unique_id=1200132790]
+offset_left = 630.0
+offset_top = 30.0
+offset_right = 670.0
+offset_bottom = 83.0
+theme_override_fonts/font = ExtResource("6_kl4vi")
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CozyBallTimer" type="Timer" parent="." unique_id=111644601]
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="ScoreLeft" to="." method="_on_score_left_body_entered"]
+[connection signal="body_entered" from="ScoreRight" to="." method="_on_score_right_body_entered"]
+[connection signal="timeout" from="CozyBallTimer" to="." method="_on_cozy_ball_timer_timeout"]

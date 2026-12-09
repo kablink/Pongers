@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://b8garvvr7v0kb"]
+
+[ext_resource type="Texture2D" uid="uid://bi8wqdrmdfkuq" path="res://assets/backgrounds/Hell Plain Background.png" id="1_380hm"]
+[ext_resource type="Script" uid="uid://mrx2aufd3o2o" path="res://scripts/hell mode/hell_mode.gd" id="2_4yl08"]
+[ext_resource type="FontFile" uid="uid://dwkeikxuvh502" path="res://assets/fonts/Fun Games.ttf" id="2_y6b8w"]
+[ext_resource type="Script" uid="uid://k8u8cdm4i4b" path="res://scripts/hell mode/hell_player_1.gd" id="3_haxdh"]
+[ext_resource type="Texture2D" uid="uid://dwei1srverwjv" path="res://assets/items/hell_slider.png" id="4_1s1ho"]
+[ext_resource type="Script" uid="uid://c33d1sk5x5xlq" path="res://scripts/hell mode/hell_cpu.gd" id="4_7rbuc"]
+[ext_resource type="Script" uid="uid://cx8uwt4xu5nga" path="res://scripts/hell mode/hell_ball.gd" id="5_1s1ho"]
+[ext_resource type="Texture2D" uid="uid://g4xdxeaulvfe" path="res://assets/items/hell_ball.png" id="6_7rbuc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4yl08"]
+size = Vector2(20, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1oou"]
+size = Vector2(20, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_haxdh"]
+size = Vector2(15, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7rbuc"]
+size = Vector2(1152, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1s1ho"]
+size = Vector2(1152, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0r7q5"]
+size = Vector2(64, 648)
+
+[node name="HellMode" type="Sprite2D" unique_id=767896638]
+texture_filter = 1
+texture = ExtResource("1_380hm")
+centered = false
+script = ExtResource("2_4yl08")
+
+[node name="HellPlayer1" type="StaticBody2D" parent="." unique_id=1979650109]
+position = Vector2(50, 324)
+script = ExtResource("3_haxdh")
+
+[node name="ColorRect" type="ColorRect" parent="HellPlayer1" unique_id=1441168502]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -60.0
+offset_right = 20.0
+offset_bottom = 60.0
+grow_vertical = 2
+color = Color(0.9579367, 0.00047733673, 0.00026144623, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HellPlayer1" unique_id=899183972]
+position = Vector2(10, 0)
+shape = SubResource("RectangleShape2D_4yl08")
+
+[node name="Sprite2D" type="Sprite2D" parent="HellPlayer1" unique_id=40148015]
+position = Vector2(12, 0)
+scale = Vector2(0.126, 0.126)
+texture = ExtResource("4_1s1ho")
+
+[node name="HellCPU" type="StaticBody2D" parent="." unique_id=252162671]
+position = Vector2(1082, 324)
+script = ExtResource("4_7rbuc")
+
+[node name="ColorRect" type="ColorRect" parent="HellCPU" unique_id=471562776]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -60.0
+offset_right = 20.0
+offset_bottom = 60.0
+grow_vertical = 2
+color = Color(0.9579367, 0.00047733673, 0.00026144623, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HellCPU" unique_id=952047383]
+position = Vector2(10, 0)
+shape = SubResource("RectangleShape2D_n1oou")
+
+[node name="Sprite2D" type="Sprite2D" parent="HellCPU" unique_id=1944313501]
+position = Vector2(12, 0)
+scale = Vector2(0.126, 0.126)
+texture = ExtResource("4_1s1ho")
+
+[node name="HellBall" type="CharacterBody2D" parent="." unique_id=1193464131]
+position = Vector2(576, 324)
+collision_mask = 3
+script = ExtResource("5_1s1ho")
+
+[node name="ColorRect" type="ColorRect" parent="HellBall" unique_id=496775306]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -7.5
+offset_top = -7.5
+offset_right = 7.5
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9579367, 0.00047733673, 0.00026144623, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HellBall" unique_id=342849128]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_haxdh")
+
+[node name="Sprite2D" type="Sprite2D" parent="HellBall" unique_id=564158427]
+position = Vector2(0.5, 3)
+scale = Vector2(0.067, 0.067)
+texture = ExtResource("6_7rbuc")
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=1979220639]
+collision_layer = 2
+
+[node name="Top" type="CollisionShape2D" parent="Borders" unique_id=1563416071]
+position = Vector2(576, -32)
+shape = SubResource("RectangleShape2D_7rbuc")
+
+[node name="Bottom" type="CollisionShape2D" parent="Borders" unique_id=608511824]
+position = Vector2(576, 676)
+shape = SubResource("RectangleShape2D_1s1ho")
+
+[node name="ScoreLeft" type="Area2D" parent="." unique_id=1966779663]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreLeft" unique_id=1491613655]
+position = Vector2(-32, 324)
+shape = SubResource("RectangleShape2D_0r7q5")
+
+[node name="ScoreRight" type="Area2D" parent="." unique_id=951016722]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreRight" unique_id=1684930426]
+position = Vector2(1184, 324)
+shape = SubResource("RectangleShape2D_0r7q5")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=448501851]
+
+[node name="HellPlayer1Score" type="Label" parent="HUD" unique_id=1413278888]
+offset_left = 480.0
+offset_top = 30.0
+offset_right = 520.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0.95686275, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_y6b8w")
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HellCPUScore" type="Label" parent="HUD" unique_id=640710698]
+offset_left = 630.0
+offset_top = 30.0
+offset_right = 670.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0.9579367, 0.00047733673, 0.00026144623, 1)
+theme_override_fonts/font = ExtResource("2_y6b8w")
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HellBallTimer" type="Timer" parent="." unique_id=326168352]
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="ScoreLeft" to="." method="_on_score_left_body_entered"]
+[connection signal="body_entered" from="ScoreRight" to="." method="_on_score_right_body_entered"]
+[connection signal="timeout" from="HellBallTimer" to="." method="_on_hell_ball_timer_timeout"]

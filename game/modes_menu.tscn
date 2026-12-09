@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://b86tjenk2xd3t"]
+
+[ext_resource type="Texture2D" uid="uid://cu3hdpjf4v1ik" path="res://assets/backgrounds/Menu Background.png" id="1_58buw"]
+[ext_resource type="Script" uid="uid://5oqf6yawju6n" path="res://scripts/modes menu/modes_menu.gd" id="2_xxomm"]
+[ext_resource type="FontFile" uid="uid://c5lt4852t0ctb" path="res://assets/fonts/Gameplay.ttf" id="2_yqmtm"]
+[ext_resource type="FontFile" uid="uid://dwkeikxuvh502" path="res://assets/fonts/Fun Games.ttf" id="3_xxomm"]
+[ext_resource type="Texture2D" uid="uid://dd6i28h87tfn4" path="res://assets/backgrounds/2PONG Plain Background.png" id="4_58buw"]
+[ext_resource type="FontFile" uid="uid://bnqrpxjhpw3ef" path="res://assets/fonts/CuteLove.ttf" id="4_qp3ia"]
+[ext_resource type="FontFile" uid="uid://dkf0f1wax4kqc" path="res://assets/fonts/28 Days Later.ttf" id="5_gekct"]
+[ext_resource type="Texture2D" uid="uid://bi8wqdrmdfkuq" path="res://assets/backgrounds/Hell Plain Background.png" id="6_vo0gu"]
+[ext_resource type="Texture2D" uid="uid://bd58hbooc43u3" path="res://assets/backgrounds/2Cozy Plain Background.png" id="8_58buw"]
+[ext_resource type="Texture2D" uid="uid://f7vc58y7kaba" path="res://assets/backgrounds/2Icy Background.png" id="10_vo0gu"]
+[ext_resource type="Texture2D" uid="uid://q4x8vx4x3vmn" path="res://assets/items/menu_button.png" id="11_vo0gu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wx550"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rlmn0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_18l1e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vo0gu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kck8h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ajxkx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l64vu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k5sg1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q2qhk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_87ylb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_px73e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qyhxa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_067fa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jrkf8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y5mpd"]
+
+[node name="ModesMenu" type="Sprite2D" unique_id=674320015]
+texture_filter = 1
+texture = ExtResource("1_58buw")
+centered = false
+script = ExtResource("2_xxomm")
+
+[node name="SelectMode" type="Label" parent="." unique_id=440516199]
+offset_left = 368.0
+offset_top = 64.0
+offset_right = 774.0
+offset_bottom = 118.0
+theme_override_colors/font_color = Color(0.7176471, 0.30588236, 0.09019608, 1)
+theme_override_fonts/font = ExtResource("2_yqmtm")
+theme_override_font_sizes/font_size = 45
+text = "Select a mode"
+
+[node name="ButtonManager" type="Control" parent="." unique_id=991022027]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D2" type="Sprite2D" parent="ButtonManager" unique_id=690271863]
+position = Vector2(80, 232.00002)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_vo0gu")
+centered = false
+
+[node name="Classic" type="Button" parent="ButtonManager" unique_id=1874850056]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 304.0
+offset_right = 239.0
+offset_bottom = 360.0
+theme_override_colors/font_color = Color(0.99999994, 0.9573682, 0.89051497, 1)
+theme_override_colors/font_hover_color = Color(0.7176471, 0.30588236, 0.09019608, 1)
+theme_override_fonts/font = ExtResource("2_yqmtm")
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxEmpty_wx550")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rlmn0")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_18l1e")
+text = "Classic"
+
+[node name="Sprite2D" type="Sprite2D" parent="ButtonManager/Classic" unique_id=1884223994]
+position = Vector2(63.999996, -79.99999)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_58buw")
+
+[node name="ClassicDesc" type="Label" parent="ButtonManager/Classic" unique_id=643784894]
+layout_mode = 0
+offset_left = 192.0
+offset_top = -120.0
+offset_right = 443.0
+offset_bottom = -39.0
+theme_override_colors/font_color = Color(0.99999994, 0.9573682, 0.89051497, 1)
+theme_override_fonts/font = ExtResource("2_yqmtm")
+theme_override_font_sizes/font_size = 20
+text = "Single player (CPU)
+
+Difficulty: ★☆☆☆☆"
+
+[node name="Sprite2D3" type="Sprite2D" parent="ButtonManager" unique_id=798819870]
+position = Vector2(80, 472)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_vo0gu")
+centered = false
+
+[node name="Hell" type="Button" parent="ButtonManager" unique_id=1744110266]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 552.0
+offset_right = 216.0
+offset_bottom = 600.0
+theme_override_colors/font_color = Color(0.99999994, 0.9573682, 0.89051497, 1)
+theme_override_colors/font_hover_color = Color(0.7176471, 0.30588236, 0.09019608, 1)
+theme_override_fonts/font = ExtResource("3_xxomm")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxEmpty_vo0gu")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_kck8h")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ajxkx")
+text = "Hell"
+
+[node name="HellDesc" type="Label" parent="ButtonManager/Hell" unique_id=1980484950]
+layout_mode = 0
+offset_left = 168.0
+offset_top = -128.0
+offset_right = 419.0
+offset_bottom = -47.0
+theme_override_colors/font_color = Color(0.99999994, 0.9573682, 0.89051497, 1)
+theme_override_fonts/font = ExtResource("2_yqmtm")
+theme_override_font_sizes/font_size = 20
+text = "Single player (CPU)
+
+Difficulty: ★★★★☆"
+
+[node name="Sprite2D" type="Sprite2D" parent="ButtonManager/Hell" unique_id=704812018]
+position = Vector2(40, -88)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_vo0gu")
+
+[node name="Sprite2D4" type="Sprite2D" parent="ButtonManager" unique_id=1282486853]
+position = Vector2(616, 232)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_vo0gu")
+centered = false
+
+[node name="Cozy" type="Button" parent="ButtonManager" unique_id=2026439132]
+layout_mode = 0
+offset_left = 672.0
+offset_top = 304.0
+offset_right = 753.0
+offset_bottom = 354.0
+theme_override_colors/font_color = Color(0.99999994, 0.9573682, 0.89051497, 1)
+theme_override_colors/font_hover_color = Color(0.7176471, 0.30588236, 0.09019608, 1)
+theme_override_fonts/font = ExtResource("4_qp3ia")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxEmpty_l64vu")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_k5sg1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q2qhk")
+text = "Cozy"
+
+[node name="CozyDesc" type="Label" parent="ButtonManager/Cozy" unique_id=599240280]
+layout_mode = 0
+offset_left = 168.0
+offset_top = -120.0
+offset_right = 419.0
+offset_bottom = -39.0
+theme_override_colors/font_color = Color(0.99999994, 0.9573682, 0.89051497, 1)
+theme_override_fonts/font = ExtResource("2_yqmtm")
+theme_override_font_sizes/font_size = 20
+text = "Multiplayer
+
+Difficulty: ★★☆☆☆"
+
+[node name="Sprite2D" type="Sprite2D" parent="ButtonManager/Cozy" unique_id=1714099053]
+position = Vector2(39.999996, -80.00001)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("8_58buw")
+
+[node name="Sprite2D5" type="Sprite2D" parent="ButtonManager" unique_id=2142211890]
+position = Vector2(616, 472)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_vo0gu")
+centered = false
+
+[node name="Icy" type="Button" parent="ButtonManager" unique_id=872781261]
+layout_mode = 0
+offset_left = 688.0
+offset_top = 552.0
+offset_right = 743.0
+offset_bottom = 592.0
+theme_override_colors/font_color = Color(0.99999994, 0.9573682, 0.89051497, 1)
+theme_override_colors/font_hover_color = Color(0.7176471, 0.30588236, 0.09019608, 1)
+theme_override_fonts/font = ExtResource("5_gekct")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxEmpty_87ylb")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_px73e")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_qyhxa")
+text = "Icy
+"
+
+[node name="IcyDesc" type="Label" parent="ButtonManager/Icy" unique_id=1346991924]
+layout_mode = 0
+offset_left = 152.0
+offset_top = -128.0
+offset_right = 403.0
+offset_bottom = -47.0
+theme_override_colors/font_color = Color(0.99999994, 0.9573682, 0.89051497, 1)
+theme_override_fonts/font = ExtResource("2_yqmtm")
+theme_override_font_sizes/font_size = 20
+text = "Multiplayer
+
+Difficulty: ★★★★★"
+
+[node name="Sprite2D" type="Sprite2D" parent="ButtonManager/Icy" unique_id=1001840320]
+position = Vector2(24, -88)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("10_vo0gu")
+
+[node name="Sprite2D" type="Sprite2D" parent="ButtonManager" unique_id=798785527]
+position = Vector2(114.100006, 72)
+scale = Vector2(0.12210032, 0.2)
+texture = ExtResource("11_vo0gu")
+
+[node name="Back" type="Button" parent="ButtonManager" unique_id=181270638]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 56.0
+offset_right = 155.0
+offset_bottom = 95.0
+theme_override_colors/font_color = Color(1, 0.9137255, 0.77254903, 1)
+theme_override_colors/font_hover_color = Color(0.7176471, 0.30588236, 0.09019608, 1)
+theme_override_fonts/font = ExtResource("2_yqmtm")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxEmpty_067fa")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jrkf8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_y5mpd")
+text = "Back"
+
+[connection signal="pressed" from="ButtonManager/Classic" to="." method="_on_classic_pressed"]
+[connection signal="pressed" from="ButtonManager/Hell" to="." method="_on_hell_pressed"]
+[connection signal="pressed" from="ButtonManager/Cozy" to="." method="_on_cozy_pressed"]
+[connection signal="pressed" from="ButtonManager/Icy" to="." method="_on_icy_pressed"]
+[connection signal="pressed" from="ButtonManager/Back" to="." method="_on_back_pressed"]
